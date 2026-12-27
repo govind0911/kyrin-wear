@@ -1,0 +1,82 @@
+/* The navigation floats above the page; each control has its own glass surface. */
+.es-nav{
+ background:rgba(255,255,255,.32);
+ -webkit-backdrop-filter:blur(20px) saturate(1.15);
+ backdrop-filter:blur(20px) saturate(1.15);
+ border-bottom:1px solid rgba(0,0,0,.12);
+}
+.kw-nav-pill[data-glass-host],.kw-catalogue-trigger[data-glass-host]{
+ min-height:38px;height:38px;padding:0 14px;border-radius:999px;
+ border:1px solid rgba(0,0,0,.14);background:rgba(255,255,255,.56);
+ color:#000;box-shadow:inset 0 1px 0 #fff,0 3px 10px #0000000d;
+ font-size:13px;font-weight:600;gap:6px;
+}
+.es-links .kw-nav-pill[data-glass-host]::after{display:none}
+.kw-nav-pill[aria-current=page],.kw-catalogue-trigger.is-current{
+ border-color:rgba(0,0,0,.38);
+}
+.kw-nav-pill[data-glass-host]:hover,.kw-catalogue-trigger[data-glass-host]:hover{
+ border-color:rgba(0,0,0,.32);
+}
+.kw-secondary-glass[data-glass-host]{
+ border:1px solid rgba(0,0,0,.18);background:rgba(255,255,255,.55);
+ color:#000;box-shadow:inset 0 1px 0 #fff,0 4px 14px #00000010;
+}
+.es-social .kw-social-glass[data-glass-host]{
+ display:inline-flex;align-items:center;gap:8px;padding:0 14px;min-height:38px;
+ border:1px solid rgba(255,255,255,.36);border-radius:999px;
+ background:rgba(255,255,255,.14);color:#fff;
+ box-shadow:inset 0 1px 0 #ffffff3d,0 4px 12px #00000030;
+ text-decoration:none;
+}
+.kw-social-glass svg{flex:none}
+/* Shared CSS glass treatment for native controls throughout the application. */
+:is(.es-btn,.launch-button,.nav-launch,.account-secondary,.adm-primary,.adm-secondary,
+ .kw-catalogue-view,.kw-catalogue-pages a,.kw-catalogue-search button,.es-cat){
+ border-radius:999px;
+ box-shadow:inset 0 1px 0 #ffffff55,0 4px 12px #00000012;
+ transition:transform .2s ease,box-shadow .2s ease;
+}
+:is(.es-btn,.launch-button,.nav-launch,.adm-primary,.kw-catalogue-search button){
+ background-image:linear-gradient(180deg,#ffffff25,transparent 65%);
+}
+:is(.account-secondary,.adm-secondary,.kw-catalogue-view,.kw-catalogue-pages a,.es-cat){
+ background-color:rgba(255,255,255,.72);
+ background-image:linear-gradient(155deg,#ffffffa6,transparent 65%);
+ border:1px solid rgba(0,0,0,.17);color:#000;
+ -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
+}
+.es-cat.active{background:#000;color:#fff;border-color:#000}
+:is(.es-btn,.launch-button,.account-secondary,.adm-primary,.adm-secondary,.es-cat):not(:disabled):hover{
+ transform:translateY(-1px);box-shadow:inset 0 1px 0 #ffffff66,0 6px 16px #00000024;
+}
+.kw-section-tabs{
+ background:rgba(255,255,255,.48);
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+}
+.kw-section-tabs a{box-shadow:inset 0 1px 0 #fff}
+.kw-section-tabs a[aria-current=page]{box-shadow:inset 0 1px 0 #ffffff3d,0 3px 10px #00000026}
+/* Keep native actions and compact controls on the same material. */
+:where(.wrap,.product-page,.es-section,.kw-catalogue-page,.admin-app,.adm-login,.es-nav)
+ button:not([data-glass-host]):not(.zoom-trigger):not([data-glass-drop]){
+ background-image:linear-gradient(155deg,#ffffff2e,transparent 65%);
+ box-shadow:inset 0 1px 0 #ffffff32;
+}
+.save-button,.es-iconbtn{border-radius:999px}
+.save-button{background-color:rgba(255,255,255,.78);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+.quantity-control,.qty{border-radius:999px;background:rgba(255,255,255,.65)}
+.quantity-control button,.qty button{background-color:transparent}
+.thumbs button{box-shadow:inset 0 1px 0 #ffffff80}
+.adm-nav.active{background-image:linear-gradient(155deg,#ffffff24,transparent 65%)}
+.es-mobile{
+ background:rgba(255,255,255,.88);
+ -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);
+}
+@media(max-width:760px){
+ .kw-mobile-menu a{border:1px solid rgba(0,0,0,.12);border-radius:14px;margin-top:6px;padding:10px 14px;
+  background:rgba(255,255,255,.55);box-shadow:inset 0 1px 0 #fff}
+ .kw-mobile-menu a[aria-current=page]{background:#000;color:#fff}
+}
+@media(prefers-reduced-motion:reduce){
+ :is(.es-btn,.launch-button,.nav-launch,.account-secondary,.adm-primary,.adm-secondary,.es-cat){transition:none}
+}

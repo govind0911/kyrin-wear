@@ -1,0 +1,81 @@
+/* Administration workspace */
+.admin-app{min-height:100vh;display:grid;grid-template-columns:244px minmax(0,1fr);background:#ffffff;color:#000000}
+.adm-sidebar{position:sticky;top:0;height:100vh;background:#000000;color:#ffffff;padding:28px 18px;display:flex;flex-direction:column;gap:0}
+.adm-brand{font-weight:800;font-size:19px;letter-spacing:-.7px;display:block}
+.adm-sidebar .adm-brand,.adm-sidebar-caption{margin-left:10px}
+.adm-sidebar-caption{font-size:11px;color:#ffffff;margin-top:3px;margin-bottom:30px}
+.adm-sidebar nav{display:grid;gap:4px}
+.adm-nav{display:flex;align-items:center;gap:12px;background:none;color:#ffffff;border:0;border-radius:5px;text-align:left;padding:11px 12px;cursor:pointer;font-size:14px;font-weight:550}
+.adm-nav svg{width:19px;height:19px;flex:none}
+.adm-nav:hover,.adm-nav.active{background:#000000;color:#ffffff}
+.adm-nav.active{box-shadow:inset 3px 0 #ffffff}
+.adm-sidebar-bottom{margin-top:auto;border-top:1px solid #383838;padding:16px 10px 0;display:grid;gap:10px;font-size:13px;color:#ffffff}
+.adm-sidebar-bottom button,.adm-link{background:none;border:0;text-align:left;cursor:pointer;font:inherit;color:inherit}
+.adm-main{padding:0 clamp(20px,4vw,64px) 60px;min-width:0}
+.adm-top{height:66px;border-bottom:1px solid #dedede;display:flex;align-items:center;justify-content:space-between;color:#000000;font-size:12px;font-weight:600}
+.adm-heading{display:flex;justify-content:space-between;align-items:center;gap:18px;flex-wrap:wrap;padding:32px 0 25px}
+.adm-kicker{font-size:10px;letter-spacing:1.7px;font-weight:700;color:#000000;text-transform:uppercase;margin-bottom:8px}
+.adm-heading h1,.adm-login h1{font-size:clamp(1.8rem,3vw,2.7rem);line-height:1.15;letter-spacing:-.055em}
+.adm-heading p,.adm-card p,.adm-login p{color:#000000;font-size:14px;margin-top:7px}
+.adm-primary,.adm-secondary{border-radius:5px;cursor:pointer;font-size:13px;font-weight:650;padding:11px 16px;display:inline-flex;align-items:center;justify-content:center}
+.adm-primary{background:#000000;color:#ffffff;border:1px solid #171717}
+.adm-secondary{background:#ffffff;color:#000000;border:1px solid #d4d4d4}
+.adm-primary:hover,.adm-secondary:hover{opacity:.8}
+.adm-metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-bottom:20px}
+.adm-metric,.adm-card,.adm-table-wrap,.adm-empty{background:#ffffff;border:1px solid #dedede;border-radius:7px}
+.adm-metric{padding:20px;text-align:left;display:grid;gap:8px;cursor:pointer;min-width:0}
+.adm-metric span{font-size:12px;font-weight:650;color:#000000}
+.adm-metric strong{font-size:32px;letter-spacing:-.06em;line-height:1.1}
+.adm-metric small{font-size:12px;color:#000000}
+.adm-card{padding:clamp(18px,3vw,30px);margin-bottom:18px}
+.adm-card h2{font-size:21px;letter-spacing:-.035em;margin-bottom:8px}
+.adm-card h3{font-size:15px;margin:15px 0 6px}
+.adm-toolbar{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:16px}
+.adm-toolbar input{flex:1;min-width:min(240px,100%)}
+.admin-app input:not([type=checkbox]),.admin-app select,.admin-app textarea,.adm-login input{font:inherit;font-size:14px;border:1px solid #cccccc;border-radius:5px;background:#ffffff;color:#000000;padding:10px 12px;min-width:0}
+.adm-form{display:grid;gap:16px;max-width:720px}
+.adm-form label,.adm-private{display:grid;gap:6px;font-size:13px;font-weight:650}
+.adm-form .adm-primary,.adm-form .adm-secondary{justify-self:start}
+.adm-form-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.adm-form .adm-check,.adm-check{display:flex;align-items:center;gap:7px}
+.adm-form textarea{resize:vertical}
+.adm-table-wrap{overflow-x:auto}
+.adm-table{border-collapse:collapse;width:100%;font-size:13px;text-align:left}
+.adm-table th{background:#ffffff;color:#000000;font-size:11px;text-transform:uppercase;letter-spacing:.07em;font-weight:700;white-space:nowrap}
+.adm-table th,.adm-table td{padding:15px 16px;border-bottom:1px solid #e7e7e7;vertical-align:middle}
+.adm-table tr:last-child td{border-bottom:0}
+.adm-table td{overflow-wrap:anywhere}
+.adm-badge{display:inline-block;border:1px solid #d6d6d6;border-radius:20px;background:#ffffff;padding:3px 9px;font-size:11px;font-weight:650;white-space:nowrap;text-transform:capitalize}
+.adm-actions,.adm-inline,.adm-pagination{display:flex;gap:9px;align-items:center;flex-wrap:wrap}
+.adm-actions{margin:10px 0}
+.adm-table .adm-actions{margin:0}
+.adm-link{font-size:12px;text-decoration:underline;text-underline-offset:3px;color:#000000;white-space:nowrap}
+.adm-inline input:not([type=checkbox]){width:85px;padding:6px}
+.adm-inline label{font-size:11px;display:grid;gap:3px}
+.adm-inline .adm-check{display:flex}
+.adm-pagination{justify-content:space-between;margin-top:14px;font-size:12px;color:#000000}
+.adm-empty{padding:36px;text-align:center;color:#000000;font-size:14px}
+.adm-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;border-bottom:1px solid #dddddd;padding-bottom:14px}
+.adm-notice{background:#ffffff;border:1px solid #d3d3d3;padding:12px;border-radius:5px;font-size:13px;margin-bottom:15px}
+.adm-private{margin-bottom:15px}
+.adm-login{min-height:100vh;display:grid;place-items:center;padding:22px;background:#ffffff}
+.adm-login-card{width:min(100%,420px);padding:clamp(22px,5vw,38px);background:#ffffff;border:1px solid #dedede;border-radius:8px}
+.adm-rule{height:1px;background:#ffffff;margin:20px 0}
+.adm-login .adm-form{margin-top:22px}
+.adm-back{display:block;margin-top:22px;font-size:13px;color:#000000}
+@media(max-width:1050px){.adm-metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.admin-app{grid-template-columns:205px minmax(0,1fr)}}
+@media(max-width:760px){
+ .admin-app{display:block}
+ .adm-sidebar{position:static;height:auto;padding:16px;gap:8px}
+ .adm-sidebar .adm-brand,.adm-sidebar-caption{margin:0}
+ .adm-sidebar nav{display:flex;overflow-x:auto;gap:4px;padding:3px 0}
+ .adm-nav{flex:none;padding:8px 10px;font-size:12px;gap:6px}
+ .adm-nav svg{width:16px;height:16px}
+ .adm-sidebar-bottom{display:flex;margin:0;padding:8px 0 0;gap:18px}
+ .adm-main{padding:0 16px 40px}
+ .adm-top{height:42px}
+ .adm-heading{padding:22px 0 18px}
+ .adm-metric{padding:14px}
+ .adm-form-grid,.adm-detail-grid{grid-template-columns:1fr}
+ .adm-table th,.adm-table td{padding:12px}
+}

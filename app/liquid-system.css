@@ -1,0 +1,1336 @@
+/* ==========================================================================
+   KYRIN WEAR — Unified Light-Theme Liquid Glass Design System
+   Authoritative final layer consolidating tokens, buttons, dropdowns,
+   inputs, tabs, editorial motion, loading intro, and mobile polish.
+   ========================================================================== */
+
+:root {
+  --kw-bg: #ffffff;
+  --kw-bg-soft: #f6f6f7;
+  --kw-bg-cream: #fafaf8;
+  --kw-ink: #0e0e10;
+  --kw-ink-muted: #4a4a50;
+  --kw-hairline: rgba(14, 14, 16, 0.11);
+  --kw-hairline-strong: rgba(14, 14, 16, 0.2);
+
+  /* Light frosted glass surface tokens */
+  --kw-glass-fill: linear-gradient(180deg, rgba(255, 255, 255, 0.92), rgba(244, 244, 246, 0.78));
+  --kw-glass-fill-hover: linear-gradient(180deg, rgba(255, 255, 255, 0.98), rgba(238, 238, 241, 0.88));
+  --kw-glass-fill-active: linear-gradient(180deg, rgba(255, 255, 255, 1), rgba(236, 236, 240, 0.92));
+  --kw-glass-border: rgba(14, 14, 16, 0.13);
+  --kw-glass-border-hover: rgba(14, 14, 16, 0.24);
+  --kw-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.96), inset 0 -1px 0 rgba(14, 14, 16, 0.04);
+  --kw-glass-shadow: 0 3px 10px rgba(14, 14, 16, 0.06), 0 1px 2px rgba(14, 14, 16, 0.04);
+  --kw-glass-shadow-hover: 0 8px 22px rgba(14, 14, 16, 0.1), 0 2px 5px rgba(14, 14, 16, 0.05);
+  --kw-glass-shadow-menu: 0 20px 50px rgba(14, 14, 16, 0.16), 0 4px 12px rgba(14, 14, 16, 0.07);
+
+  /* Obsidian glass surface tokens for primary CTAs */
+  --kw-dark-glass-bg: linear-gradient(180deg, #1d1d21 0%, #0a0a0c 100%);
+  --kw-dark-glass-bg-hover: linear-gradient(180deg, #27272c 0%, #101013 100%);
+  --kw-dark-glass-border: rgba(255, 255, 255, 0.14);
+  --kw-dark-glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.26), inset 0 -1px 0 rgba(0, 0, 0, 0.45);
+  --kw-dark-glass-shadow: 0 6px 18px rgba(10, 10, 12, 0.2), 0 1px 3px rgba(10, 10, 12, 0.14);
+  --kw-dark-glass-shadow-hover: 0 10px 26px rgba(10, 10, 12, 0.26), 0 2px 6px rgba(10, 10, 12, 0.16);
+
+  /* Geometry & motion */
+  --kw-r-pill: 999px;
+  --kw-r-control: 14px;
+  --kw-r-card: 22px;
+  --kw-ease-glass: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Global light canvas & crisp typography */
+html {
+  background: var(--kw-bg);
+  overflow-x: clip;
+}
+body {
+  background: var(--kw-bg);
+  color: var(--kw-ink);
+  overflow-x: clip;
+  -webkit-font-smoothing: antialiased;
+}
+button, a, summary, select {
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Reset leaky generic glass gradient from legacy stylesheet */
+:where(.wrap, .product-page, .es-section, .kw-catalogue-page, .admin-app, .adm-login, .es-nav)
+  button:not([data-glass-host]):not(.zoom-trigger):not([data-glass-drop]) {
+  background-image: none;
+  box-shadow: none;
+}
+
+/* --------------------------------------------------------------------------
+   1. ANNOUNCEMENT BAR
+   -------------------------------------------------------------------------- */
+.kw-announcement {
+  height: auto;
+  min-height: 36px;
+  background: #0a0a0c;
+  color: #fff;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+}
+.kw-announcement-link {
+  padding: 6px 12px;
+}
+.kw-announcement-message {
+  font-size: 10.5px;
+  letter-spacing: 0.18em;
+  font-weight: 650;
+}
+
+
+
+
+/* --------------------------------------------------------------------------
+   2. NAVIGATION BAR & LIQUID GLASS DROPDOWN
+   -------------------------------------------------------------------------- */
+.es-nav {
+  height: 68px;
+  background: rgba(255, 255, 255, 0.78);
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border-bottom: 1px solid var(--kw-hairline);
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.9) inset, 0 8px 28px rgba(14, 14, 16, 0.04);
+}
+
+.es-links {
+  gap: 6px;
+}
+.es-links .kw-nav-link,
+.es-nav-right .kw-nav-link {
+  min-height: 40px;
+  padding: 0 14px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kw-ink);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.22s var(--kw-ease-glass), border-color 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass), transform 0.22s var(--kw-ease-glass);
+}
+.es-links .kw-nav-link:hover,
+.es-nav-right .kw-nav-link:hover {
+  background: rgba(255, 255, 255, 0.72);
+  border-color: var(--kw-glass-border);
+  box-shadow: var(--kw-glass-specular), 0 2px 8px rgba(14, 14, 16, 0.05);
+}
+.es-links .kw-nav-link[aria-current="page"],
+.es-nav-right .kw-nav-link[aria-current="page"] {
+  background: var(--kw-glass-fill-active);
+  border-color: var(--kw-glass-border-hover);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+}
+.es-links .kw-nav-link:active,
+.es-nav-right .kw-nav-link:active {
+  transform: scale(0.97);
+}
+.kw-nav-link svg {
+  width: 16px;
+  height: 16px;
+  opacity: 0.86;
+}
+
+/* Liquid Glass Catalogue trigger — refined frosted pill */
+.kw-glass-catalogue[data-glass-host] {
+  min-height: 40px;
+  height: 40px;
+  padding: 0 16px;
+  gap: 8px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  color: var(--kw-ink);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass), border-color 0.22s var(--kw-ease-glass);
+}
+.kw-glass-catalogue[data-glass-host]:hover,
+.kw-glass-catalogue[data-glass-host][aria-expanded="true"],
+.kw-glass-catalogue.is-current[data-glass-host] {
+  border-color: var(--kw-glass-border-hover);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+.kw-glass-catalogue[data-glass-host] svg:last-child {
+  transition: transform 0.28s var(--kw-ease-glass);
+}
+.kw-glass-catalogue[data-glass-host][aria-expanded="true"] svg:last-child {
+  transform: rotate(180deg);
+}
+.kw-glass-catalogue.is-compact[data-glass-host] {
+  width: 44px;
+  height: 44px;
+  min-height: 44px;
+  padding: 0;
+  border-radius: var(--kw-r-pill);
+}
+
+/* Liquid Glass Dropdown Menu — guaranteed crisp contrast over dark hero art */
+.kw-glass-catalogue-list {
+  min-width: 224px;
+  padding: 6px;
+  border-radius: 22px;
+  border: 1px solid rgba(14, 14, 16, 0.12);
+  color: var(--kw-ink) !important;
+  box-shadow: var(--kw-glass-shadow-menu);
+  z-index: 500;
+}
+.kw-glass-catalogue-list[data-glass-off] {
+  background: rgba(255, 255, 255, 0.92) !important;
+  -webkit-backdrop-filter: blur(22px) saturate(1.4);
+  backdrop-filter: blur(22px) saturate(1.4);
+  border-color: rgba(14, 14, 16, 0.13);
+}
+/* Inner translucent frost scrim prevents dark hero imagery from muddying text */
+.kw-glass-catalogue-list [data-glass-list] {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88), rgba(246, 246, 248, 0.82));
+  border-radius: 17px;
+  padding: 4px;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.95), inset 0 0 0 1px rgba(255, 255, 255, 0.45);
+  -webkit-backdrop-filter: blur(18px) saturate(1.3);
+  backdrop-filter: blur(18px) saturate(1.3);
+}
+.kw-glass-catalogue-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+  height: 42px;
+  padding: 0 14px;
+  border-radius: 13px;
+  font-size: 13.5px;
+  font-weight: 560;
+  color: #111113 !important;
+  transition: background 0.18s var(--kw-ease-glass), transform 0.18s var(--kw-ease-glass), color 0.18s ease;
+}
+.kw-glass-catalogue-item span {
+  font-size: 12.5px;
+  color: #3f3f46 !important;
+  transition: transform 0.22s var(--kw-ease-glass), color 0.18s ease;
+}
+.kw-glass-catalogue-item[data-highlighted],
+.kw-glass-catalogue-item:hover {
+  background: rgba(14, 14, 16, 0.075) !important;
+}
+.kw-glass-catalogue-item[data-highlighted] span,
+.kw-glass-catalogue-item:hover span {
+  transform: translate(2px, -2px);
+  color: #0e0e10 !important;
+}
+.kw-glass-catalogue-item[aria-current="page"] {
+  background: rgba(14, 14, 16, 0.09) !important;
+  font-weight: 700;
+}
+
+/* --------------------------------------------------------------------------
+   3. UNIFIED LIQUID GLASS BUTTONS (SITE-WIDE)
+   -------------------------------------------------------------------------- */
+
+/* Primary obsidian glass pill CTA */
+:is(
+  .kw-primary-link,
+  .launch-button,
+  .nav-launch,
+  .es-btn,
+  .adm-primary,
+  .kw-catalogue-search button
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 24px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-dark-glass-border);
+  background: var(--kw-dark-glass-bg);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow);
+  transition: transform 0.24s var(--kw-ease-glass), box-shadow 0.24s var(--kw-ease-glass), background 0.24s var(--kw-ease-glass), opacity 0.2s ease;
+}
+:is(
+  .kw-primary-link,
+  .launch-button,
+  .nav-launch,
+  .es-btn,
+  .adm-primary,
+  .kw-catalogue-search button
+):not(:disabled):hover {
+  background: var(--kw-dark-glass-bg-hover);
+  color: #ffffff;
+  transform: translateY(-1.5px);
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow-hover);
+}
+:is(
+  .kw-primary-link,
+  .launch-button,
+  .nav-launch,
+  .es-btn,
+  .adm-primary,
+  .kw-catalogue-search button
+):not(:disabled):active {
+  transform: translateY(0) scale(0.975);
+}
+.kw-primary-link span,
+.launch-button span {
+  transition: transform 0.24s var(--kw-ease-glass);
+}
+.kw-primary-link:hover span {
+  transform: translate(2px, 0);
+}
+
+/* Ensure form buttons center cleanly inside CSS grid layouts (/account, /track) */
+.account-form .es-btn,
+.account-form .account-secondary,
+.adminform .es-btn {
+  width: 100%;
+  justify-content: center;
+  text-align: center;
+}
+
+/* GlassButton host refinement (Admin login, etc.) */
+.kw-glass-action[data-glass-host] {
+  border-radius: var(--kw-r-pill) !important;
+  min-height: 46px;
+  padding: 0 24px;
+  border: 1px solid var(--kw-dark-glass-border);
+  background: var(--kw-dark-glass-bg);
+  color: #ffffff;
+  font-size: 13.5px;
+  font-weight: 600;
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow);
+  transition: transform 0.24s var(--kw-ease-glass), box-shadow 0.24s var(--kw-ease-glass);
+}
+.kw-glass-action[data-glass-host]:hover {
+  transform: translateY(-1.5px);
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow-hover);
+}
+.kw-glass-action[data-glass-host]:active {
+  transform: scale(0.975);
+}
+
+/* Secondary light frosted glass pill controls */
+:is(
+  .kw-catalogue-view,
+  .kw-catalogue-pages a,
+  .account-secondary,
+  .adm-secondary,
+  .es-cat,
+  .kw-collection-view,
+  .kw-subtle-link-pill
+) {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  color: var(--kw-ink);
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: -0.005em;
+  text-decoration: none;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  transition: transform 0.24s var(--kw-ease-glass), box-shadow 0.24s var(--kw-ease-glass), border-color 0.24s var(--kw-ease-glass), background 0.24s var(--kw-ease-glass);
+}
+:is(
+  .kw-catalogue-view,
+  .kw-catalogue-pages a,
+  .account-secondary,
+  .adm-secondary,
+  .es-cat,
+  .kw-collection-view,
+  .kw-subtle-link-pill
+):not(:disabled):hover {
+  background: var(--kw-glass-fill-hover);
+  border-color: var(--kw-glass-border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+:is(
+  .kw-catalogue-view,
+  .kw-catalogue-pages a,
+  .account-secondary,
+  .adm-secondary,
+  .es-cat,
+  .kw-collection-view,
+  .kw-subtle-link-pill
+):not(:disabled):active {
+  transform: translateY(0) scale(0.975);
+}
+.es-cat.active {
+  background: var(--kw-dark-glass-bg);
+  color: #fff;
+  border-color: var(--kw-dark-glass-border);
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow);
+}
+
+/* Hero secondary link elevated to a subtle glass pill so both hero CTAs harmonize */
+.launch-actions .kw-subtle-link,
+.launch-actions .launch-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 46px;
+  padding: 0 22px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  color: var(--kw-ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  text-decoration: none;
+  -webkit-backdrop-filter: blur(14px) saturate(1.3);
+  backdrop-filter: blur(14px) saturate(1.3);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  transition: transform 0.24s var(--kw-ease-glass), box-shadow 0.24s var(--kw-ease-glass), border-color 0.24s var(--kw-ease-glass), background 0.24s var(--kw-ease-glass);
+}
+.launch-actions .kw-subtle-link:hover,
+.launch-actions .launch-link:hover {
+  background: var(--kw-glass-fill-hover);
+  border-color: var(--kw-glass-border-hover);
+  transform: translateY(-1.5px);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+.launch-actions .kw-subtle-link:active,
+.launch-actions .launch-link:active {
+  transform: scale(0.975);
+}
+
+/* Footer social pill & dark-context glass */
+.es-social .kw-social-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.16), rgba(255, 255, 255, 0.07));
+  color: #fff;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), 0 6px 18px rgba(0, 0, 0, 0.28);
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  transition: transform 0.24s var(--kw-ease-glass), background 0.24s ease, border-color 0.24s ease;
+}
+.es-social .kw-social-link:hover {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.24), rgba(255, 255, 255, 0.12));
+  border-color: rgba(255, 255, 255, 0.4);
+  transform: translateY(-1px);
+  color: #fff;
+}
+
+/* Save / icon buttons & quantity steppers */
+.save-button {
+  width: 40px;
+  height: 40px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  transition: transform 0.2s var(--kw-ease-glass), background 0.2s ease, color 0.2s ease;
+}
+.save-button:hover {
+  transform: scale(1.06);
+}
+.save-button[aria-pressed="true"] {
+  background: var(--kw-dark-glass-bg);
+  color: #fff;
+  border-color: var(--kw-dark-glass-border);
+}
+.quantity-control,
+.qty {
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+}
+.quantity-control button,
+.qty button {
+  min-width: 40px;
+  min-height: 44px;
+  background: transparent;
+  transition: background 0.18s ease;
+}
+.quantity-control button:hover:not(:disabled),
+.qty button:hover:not(:disabled) {
+  background: rgba(14, 14, 16, 0.06);
+}
+
+/* Compact mobile controls */
+.es-nav-right .kw-mobile-toggle {
+  width: 44px;
+  height: 44px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  color: var(--kw-ink);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  transition: transform 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass);
+}
+.es-nav-right .kw-mobile-toggle:active {
+  transform: scale(0.95);
+}
+
+/* --------------------------------------------------------------------------
+   4. HERO & ART CAPTION GLASS
+   -------------------------------------------------------------------------- */
+.launch-art {
+  border-radius: 26px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.12), 0 18px 46px rgba(14, 14, 16, 0.12);
+}
+.kw-art-caption {
+  border-radius: var(--kw-r-pill);
+  padding: 10px 16px;
+  background: rgba(18, 18, 22, 0.56);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  -webkit-backdrop-filter: blur(18px) saturate(1.2);
+  backdrop-filter: blur(18px) saturate(1.2);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 8px 24px rgba(0, 0, 0, 0.24);
+}
+.launch-philosophy {
+  border-radius: 26px;
+  background: linear-gradient(180deg, #ffffff 0%, #f8f8f9 100%);
+  border: 1px solid var(--kw-hairline);
+  box-shadow: inset 0 1px 0 #ffffff, 0 12px 34px rgba(14, 14, 16, 0.04);
+}
+.launch-philosophy .launch-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  text-decoration: none;
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  transition: transform 0.24s var(--kw-ease-glass), box-shadow 0.24s var(--kw-ease-glass), border-color 0.24s ease;
+}
+.launch-philosophy .launch-link:hover {
+  transform: translateY(-1.5px);
+  border-color: var(--kw-glass-border-hover);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+
+/* --------------------------------------------------------------------------
+   5. COLLECTION TABS & HORIZONTAL SCROLL CUE
+   -------------------------------------------------------------------------- */
+.kw-horizontal-tabs {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 6px 14px;
+  margin-inline: -6px;
+  border-bottom: 1px solid var(--kw-hairline);
+  scrollbar-width: none;
+}
+.kw-horizontal-tabs a {
+  flex: 0 0 auto;
+  min-width: 108px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--kw-ink-muted);
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: none;
+  transition: background 0.22s var(--kw-ease-glass), border-color 0.22s var(--kw-ease-glass), color 0.2s ease, box-shadow 0.22s var(--kw-ease-glass), transform 0.22s var(--kw-ease-glass);
+}
+.kw-horizontal-tabs a:hover {
+  background: rgba(14, 14, 16, 0.05);
+  border-color: transparent;
+  color: var(--kw-ink);
+  box-shadow: none;
+}
+.kw-horizontal-tabs a[aria-current="page"] {
+  background: var(--kw-glass-fill-active);
+  border-color: var(--kw-glass-border-hover);
+  color: var(--kw-ink);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+}
+.kw-horizontal-tabs a:active {
+  transform: scale(0.97);
+}
+.kw-section-tabs {
+  border-radius: var(--kw-r-pill);
+  padding: 6px;
+  background: rgba(244, 244, 246, 0.72);
+  border: 1px solid var(--kw-hairline);
+  -webkit-backdrop-filter: blur(16px);
+  backdrop-filter: blur(16px);
+}
+.kw-section-tabs a {
+  min-height: 40px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0 16px;
+  border-radius: var(--kw-r-pill);
+  transition: background 0.2s var(--kw-ease-glass), box-shadow 0.2s var(--kw-ease-glass);
+}
+.kw-section-tabs a[aria-current="page"] {
+  background: var(--kw-dark-glass-bg);
+  color: #fff;
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow);
+}
+
+/* Home empty state link */
+.kw-home-empty {
+  padding: 22px 0;
+  border-bottom: 1px solid var(--kw-hairline);
+}
+.kw-home-empty a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 40px;
+  padding: 0 16px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  text-decoration: none;
+  font-size: 13px;
+  font-weight: 600;
+  transition: transform 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass);
+}
+.kw-home-empty a:hover {
+  transform: translateY(-1px);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+
+/* --------------------------------------------------------------------------
+   6. FIRST DROP TICKER & SCROLL-DRIVEN HORIZONTAL CAMPAIGN MOTION
+   -------------------------------------------------------------------------- */
+
+
+
+
+
+/* First Drop horizontal editorial strip */
+.kw-first-drop-section {
+  overflow-x: clip;
+}
+.kw-first-drop-copy {
+  max-width: 720px;
+}
+.kw-first-drop-rail-wrap {
+  grid-column: 1 / -1;
+  margin-top: clamp(20px, 3vw, 38px);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--kw-hairline);
+  background: linear-gradient(180deg, #fafafb 0%, #f1f1f4 100%);
+  padding: clamp(16px, 2.2vw, 24px) 0;
+  box-shadow: inset 0 1px 0 #ffffff, 0 10px 30px rgba(14, 14, 16, 0.045);
+  -webkit-mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+  mask-image: linear-gradient(90deg, transparent 0%, #000 3%, #000 97%, transparent 100%);
+}
+.kw-first-drop-track {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(12px, 1.8vw, 20px);
+  width: max-content;
+  padding-inline: clamp(18px, 3vw, 36px);
+  transform: translate3d(var(--kw-drop-x, 0px), 0, 0);
+  will-change: transform;
+  transition: transform 0.08s linear;
+}
+.kw-drop-card {
+  position: relative;
+  flex: 0 0 clamp(220px, 26vw, 330px);
+  min-height: clamp(150px, 17vw, 210px);
+  border-radius: 20px;
+  padding: clamp(18px, 2vw, 24px);
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  box-shadow: var(--kw-glass-specular), 0 8px 24px rgba(14, 14, 16, 0.06);
+  -webkit-backdrop-filter: blur(12px);
+  backdrop-filter: blur(12px);
+  overflow: hidden;
+  transition: transform 0.35s var(--kw-ease-glass), box-shadow 0.35s var(--kw-ease-glass);
+}
+.kw-drop-card::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.55) 0%, transparent 52%);
+  pointer-events: none;
+}
+.kw-drop-card:hover {
+  transform: translateY(-3px);
+  box-shadow: var(--kw-glass-specular), 0 14px 32px rgba(14, 14, 16, 0.1);
+}
+.kw-drop-card.is-dark {
+  background: linear-gradient(160deg, #17171a 0%, #09090b 100%);
+  color: #fff;
+  border-color: rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 10px 28px rgba(0, 0, 0, 0.18);
+}
+.kw-drop-card.is-dark::before {
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.16) 0%, transparent 48%);
+}
+.kw-drop-card-top {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  opacity: 0.72;
+}
+.kw-drop-card-mark {
+  position: relative;
+  display: grid;
+  place-items: center;
+  flex: 1;
+  padding: 12px 0;
+}
+.kw-drop-card-mark .kw-brand-mark {
+  width: clamp(64px, 7vw, 96px);
+}
+.kw-drop-card-title {
+  position: relative;
+  font-size: clamp(1.25rem, 1.9vw, 1.7rem);
+  font-weight: 650;
+  letter-spacing: -0.055em;
+  line-height: 1.08;
+}
+.kw-drop-card-image-wrap {
+  grid-column: 1 / -1;
+  margin-top: clamp(20px, 3vw, 38px);
+  overflow: hidden;
+  border-radius: 24px;
+  border: 1px solid var(--kw-hairline);
+  box-shadow: 0 16px 40px rgba(14, 14, 16, 0.08);
+}
+.kw-drop-card-image-wrap .launch-collection-image {
+  margin-top: 0;
+  border-radius: 0;
+  width: 108%;
+  max-width: none;
+  margin-left: -4%;
+  transform: translate3d(var(--kw-drop-x, 0px), 0, 0);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   7. NEWSLETTER PANEL & INPUTS
+   -------------------------------------------------------------------------- */
+.kw-newsletter-panel {
+  border-radius: 26px;
+  padding: clamp(22px, 3vw, 34px);
+  background: linear-gradient(165deg, #161619 0%, #09090b 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 18px 44px rgba(14, 14, 16, 0.16);
+}
+.kw-newsletter-panel .launch-input input {
+  border-radius: var(--kw-r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--kw-ink);
+  min-height: 48px;
+  padding: 0 18px;
+  box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.06);
+  transition: box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.kw-newsletter-panel .launch-input input:focus {
+  outline: none;
+  border-color: #fff;
+  box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.28);
+}
+
+
+
+.kw-newsletter-panel [role="alert"] {
+  background: rgba(255, 255, 255, 0.12);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  border-radius: 12px;
+}
+
+/* Global frosted inputs across account, track, checkout, catalogue, admin */
+:is(
+  .account-form input,
+  .wrap input:not([type="checkbox"]):not([type="radio"]),
+  .wrap select,
+  .wrap textarea,
+  .kw-catalogue-search input,
+  .kw-catalogue-search select,
+  .restock-form input
+) {
+  border-radius: var(--kw-r-control);
+  border: 1px solid var(--kw-hairline-strong);
+  background: rgba(255, 255, 255, 0.92);
+  color: var(--kw-ink);
+  min-height: 46px;
+  padding: 0 16px;
+  box-shadow: inset 0 1px 2px rgba(14, 14, 16, 0.03);
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+:is(
+  .account-form input,
+  .wrap input:not([type="checkbox"]):not([type="radio"]),
+  .wrap select,
+  .wrap textarea,
+  .kw-catalogue-search input,
+  .kw-catalogue-search select,
+  .restock-form input
+):focus {
+  outline: none;
+  border-color: rgba(14, 14, 16, 0.45);
+  box-shadow: 0 0 0 3px rgba(14, 14, 16, 0.08);
+}
+
+/* Contact & Editorial cards */
+.contact-grid a {
+  border-radius: var(--kw-r-card);
+  border: 1px solid var(--kw-hairline);
+  background: var(--kw-glass-fill);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  padding: 24px;
+  transition: transform 0.25s var(--kw-ease-glass), box-shadow 0.25s var(--kw-ease-glass), border-color 0.25s ease;
+}
+.contact-grid a:hover {
+  transform: translateY(-2px);
+  border-color: var(--kw-glass-border-hover);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+.panel,
+.es-empty,
+.kw-catalogue-empty {
+  border-radius: var(--kw-r-card);
+  border: 1px solid var(--kw-hairline);
+  background: linear-gradient(180deg, #ffffff 0%, #fafafb 100%);
+  box-shadow: inset 0 1px 0 #ffffff, 0 8px 24px rgba(14, 14, 16, 0.04);
+}
+.admin-app input:not([type="checkbox"]),
+.admin-app select,
+.admin-app textarea,
+.adm-login input {
+  border-radius: 12px;
+  min-height: 42px;
+}
+
+/* --------------------------------------------------------------------------
+   8. PREMIUM LOGO LOADING EXPERIENCE
+   -------------------------------------------------------------------------- */
+.kw-brand-loader {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.92);
+  -webkit-backdrop-filter: blur(22px) saturate(1.2);
+  backdrop-filter: blur(22px) saturate(1.2);
+  color: var(--kw-ink);
+  pointer-events: none;
+  opacity: 1;
+  transition: opacity 0.28s var(--kw-ease-glass);
+  animation: kw-loader-in 0.22s var(--kw-ease-glass) both;
+}
+.kw-loader-stage {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 16px;
+}
+.kw-loader-lockup {
+  position: relative;
+  overflow: hidden;
+  padding: 6px 10px;
+  font-size: 20px;
+  font-weight: 800;
+  letter-spacing: -0.06em;
+  animation: kw-loader-mark 0.42s var(--kw-ease-glass) both;
+}
+.kw-loader-lockup::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(105deg, transparent 30%, rgba(255, 255, 255, 0.72) 50%, transparent 70%);
+  transform: translateX(-120%);
+  animation: kw-loader-sheen 1.6s var(--kw-ease-glass) infinite;
+}
+.kw-loader-lockup .kw-brand-mark {
+  width: 2.3em;
+}
+.kw-loader-bar {
+  width: 96px;
+  height: 1.5px;
+  border-radius: var(--kw-r-pill);
+  background: rgba(14, 14, 16, 0.12);
+  overflow: hidden;
+}
+.kw-loader-bar span {
+  display: block;
+  width: 44%;
+  height: 100%;
+  border-radius: inherit;
+  background: var(--kw-ink);
+  animation: kw-loader-glide 1.2s var(--kw-ease-glass) infinite;
+}
+.kw-brand-loader.is-leaving {
+  animation: none;
+  opacity: 0;
+}
+@keyframes kw-loader-sheen {
+  0% { transform: translateX(-120%); }
+  65%, 100% { transform: translateX(130%); }
+}
+@keyframes kw-loader-glide {
+  0% { transform: translateX(-100%); }
+  100% { transform: translateX(240%); }
+}
+
+/* --------------------------------------------------------------------------
+   9. MOBILE OPTIMIZATION & ACCESSIBILITY
+   -------------------------------------------------------------------------- */
+@media (max-width: 1100px) {
+  .es-mobile.open {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 12px;
+    right: 12px;
+    bottom: auto;
+    z-index: 420;
+    max-height: calc(100dvh - 88px);
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 16px;
+    border-radius: 24px;
+    border: 1px solid var(--kw-glass-border);
+    background: linear-gradient(180deg, rgba(255, 255, 255, 0.99), rgba(248, 248, 250, 0.985));
+    box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-menu);
+  }
+  .kw-mobile-menu a {
+    min-height: 44px;
+    display: flex;
+    align-items: center;
+    padding: 0 14px;
+    border-radius: 13px;
+    font-size: 15px;
+    font-weight: 600;
+    transition: background 0.18s ease;
+  }
+  .kw-mobile-menu a:hover,
+  .kw-mobile-menu a[aria-current="page"] {
+    background: rgba(14, 14, 16, 0.07);
+    color: var(--kw-ink);
+  }
+  .kw-mobile-categories {
+    gap: 6px;
+  }
+  .kw-mobile-categories a {
+    border: 1px solid var(--kw-hairline);
+    background: rgba(255, 255, 255, 0.72);
+    border-radius: 13px;
+    justify-content: flex-start;
+  }
+}
+
+@media (max-width: 760px) {
+  .kw-announcement {
+    min-height: 40px;
+  }
+  
+  .es-nav {
+    height: 60px;
+    padding: 0 14px;
+    -webkit-backdrop-filter: blur(14px) saturate(1.25);
+    backdrop-filter: blur(14px) saturate(1.25);
+  }
+  .es-mobile.open {
+    top: calc(100% + 8px);
+    max-height: calc(100dvh - 84px);
+  }
+  .launch-hero {
+    padding: 12px 14px 20px;
+    gap: 14px;
+    min-height: auto;
+  }
+  .launch-art .kw-brand-artwork-mark {
+    width: 44%;
+    transform: translateY(-9%);
+  }
+  .launch-copy {
+    padding: 12px 4px 16px;
+  }
+  .launch-actions {
+    width: 100%;
+    gap: 10px;
+  }
+  .launch-actions .kw-primary-link,
+  .launch-actions .kw-subtle-link {
+    min-height: 46px;
+    padding: 0 20px;
+    font-size: 13.5px;
+  }
+  /* Subtle horizontal edge fade cue on scrollable collection tab rail */
+  .kw-horizontal-tabs {
+    padding: 6px 24px 14px 4px;
+    margin-inline: -4px;
+    -webkit-mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+    mask-image: linear-gradient(90deg, #000 0%, #000 84%, transparent 100%);
+  }
+  .kw-horizontal-tabs a {
+    min-width: auto;
+    min-height: 42px;
+    padding: 0 16px;
+  }
+  .kw-first-drop-rail-wrap {
+    margin-top: 18px;
+    border-radius: 20px;
+    padding: 14px 0;
+  }
+  .kw-drop-card {
+    flex-basis: 72vw;
+    max-width: 260px;
+    min-height: 142px;
+    border-radius: 17px;
+  }
+  .kw-glass-catalogue-list {
+    min-width: 210px;
+  }
+  .kw-glass-catalogue-item {
+    height: 44px;
+  }
+  .kw-newsletter-panel .launch-input input {
+    font-size: 16px;
+  }
+  
+  .kw-loader-lockup {
+    font-size: 17px;
+  }
+}
+
+@media (max-width: 420px) {
+  .launch-actions {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .launch-actions .kw-primary-link,
+  .launch-actions .kw-subtle-link {
+    width: 100%;
+  }
+}
+
+/* Reduced motion accessibility */
+@media (prefers-reduced-motion: reduce) {
+  .kw-first-drop-track,
+  .kw-drop-card-image-wrap .launch-collection-image {
+    transform: none !important;
+    transition: none !important;
+  }
+  .kw-loader-lockup::after,
+  .kw-loader-bar span {
+    animation: none !important;
+  }
+  .kw-glass-catalogue[data-glass-host] svg:last-child,
+  .kw-drop-card,
+  .contact-grid a,
+  .kw-primary-link,
+  .kw-subtle-link,
+  .kw-catalogue-view {
+    transition: none !important;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. UNIVERSAL BUTTON PERFORMANCE, STATES & MICRO-INTERACTIONS
+   -------------------------------------------------------------------------- */
+button,
+a,
+summary,
+[role="button"],
+[role="menuitem"] {
+  touch-action: manipulation;
+}
+
+button:disabled,
+button[aria-disabled="true"],
+[aria-busy="true"] button[type="submit"] {
+  cursor: not-allowed;
+  opacity: 0.5;
+  transform: none !important;
+  box-shadow: none !important;
+}
+
+/* Crisp active feedback for utility toggles */
+
+
+
+/* Catalogue search submit icon button */
+.kw-search-submit {
+  position: absolute;
+  right: 4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 38px;
+  height: 38px;
+  display: grid;
+  place-items: center;
+  border: 1px solid transparent;
+  border-radius: var(--kw-r-pill);
+  background: transparent;
+  color: var(--kw-ink);
+  cursor: pointer;
+  transition: background-color 0.2s var(--kw-ease-glass), border-color 0.2s var(--kw-ease-glass), transform 0.16s var(--kw-ease-glass);
+}
+.kw-search-submit:hover {
+  background: rgba(14, 14, 16, 0.06);
+  border-color: var(--kw-hairline);
+}
+.kw-search-submit:active {
+  transform: translateY(-50%) scale(0.92);
+}
+.kw-search-submit svg {
+  position: static;
+  transform: none;
+  width: 17px;
+  height: 17px;
+}
+
+/* Lightbox zoom close button */
+.kw-zoom-close {
+  position: absolute;
+  right: 20px;
+  top: 18px;
+  min-height: 44px;
+  padding: 0 20px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  font-size: 13.5px;
+  font-weight: 600;
+  cursor: pointer;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.25), 0 6px 20px rgba(0, 0, 0, 0.28);
+  transition: background-color 0.2s var(--kw-ease-glass), transform 0.18s var(--kw-ease-glass);
+}
+.kw-zoom-close:hover {
+  background: rgba(255, 255, 255, 0.24);
+  transform: translateY(-1px);
+}
+.kw-zoom-close:active {
+  transform: scale(0.96);
+}
+
+/* Subtle pill polish for story/info/edit navigation links */
+.story-links a,
+.info-links a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 42px;
+  padding: 0 18px;
+  border-radius: var(--kw-r-pill);
+  border: 1px solid var(--kw-glass-border);
+  background: var(--kw-glass-fill);
+  color: var(--kw-ink);
+  text-decoration: none;
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow);
+  transition: transform 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass), border-color 0.22s ease;
+}
+.story-links a:hover,
+.info-links a:hover {
+  text-decoration: none;
+  border-color: var(--kw-glass-border-hover);
+  transform: translateY(-1px);
+  box-shadow: var(--kw-glass-specular), var(--kw-glass-shadow-hover);
+}
+.story-links a:active,
+.info-links a:active {
+  transform: scale(0.975);
+}
+
+/* Cart remove button refined tap target */
+.remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 36px;
+  padding: 0 10px;
+  border-radius: var(--kw-r-pill);
+  transition: background-color 0.18s ease, opacity 0.18s ease;
+}
+.remove:hover {
+  background: rgba(14, 14, 16, 0.06);
+}
+
+/* Admin buttons & action links */
+.adm-nav {
+  border-radius: var(--kw-r-pill);
+  transition: background-color 0.2s var(--kw-ease-glass), color 0.2s ease, transform 0.16s var(--kw-ease-glass);
+}
+.adm-nav:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+.adm-nav:active {
+  transform: scale(0.98);
+}
+.adm-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 34px;
+  padding: 0 10px;
+  border-radius: var(--kw-r-pill);
+  text-decoration: none;
+  border: 1px solid var(--kw-hairline);
+  background: var(--kw-glass-fill);
+  transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.16s var(--kw-ease-glass);
+}
+.adm-link:hover {
+  border-color: var(--kw-glass-border-hover);
+  background: var(--kw-glass-fill-hover);
+  transform: translateY(-1px);
+}
+.adm-link:active {
+  transform: scale(0.96);
+}
+.adm-metric {
+  border-radius: 20px;
+  transition: transform 0.22s var(--kw-ease-glass), box-shadow 0.22s var(--kw-ease-glass), border-color 0.22s ease;
+}
+.adm-metric:hover {
+  border-color: var(--kw-glass-border-hover);
+}
+.adm-metric:active {
+  transform: scale(0.985);
+}
+.adm-secondary[aria-pressed="true"] {
+  background: var(--kw-dark-glass-bg);
+  color: #fff;
+  border-color: var(--kw-dark-glass-border);
+  box-shadow: var(--kw-dark-glass-specular), var(--kw-dark-glass-shadow);
+}
+
+/* Consistent accessible focus outline for all glass controls */
+:is(
+  .kw-primary-link,
+  .kw-subtle-link,
+  .launch-button,
+  .es-btn,
+  .account-secondary,
+  .kw-catalogue-view,
+  .kw-collection-view,
+  .kw-home-empty a,
+  .kw-horizontal-tabs a,
+  .kw-nav-link,
+  .kw-glass-catalogue,
+  .kw-mobile-toggle,
+  .save-button,
+  .adm-primary,
+  .adm-secondary,
+  .adm-link,
+  .story-links a,
+  .info-links a,
+  .kw-zoom-close,
+  .kw-search-submit
+):focus-visible {
+  outline: 2px solid var(--kw-ink) !important;
+  outline-offset: 3px;
+}
+.es-foot :focus-visible,
+.kw-newsletter-panel :focus-visible,
+.kw-zoom-close:focus-visible,
+.adm-sidebar :focus-visible {
+  outline: 2px solid #fff !important;
+  outline-offset: 3px;
+}
+
+/* Ensure crisp arrow alignment & motion across every primary/secondary pill */
+.kw-primary-link,
+.launch-button,
+.kw-catalogue-view,
+.kw-collection-view,
+.kw-home-empty a,
+.launch-philosophy .launch-link {
+  text-align: center;
+  white-space: nowrap;
+}
+
+@media (max-width: 760px) {
+  .adm-link,
+  .remove {
+    min-height: 40px;
+    padding: 0 12px;
+  }
+  .story-links a,
+  .info-links a {
+    min-height: 44px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  
+  .kw-search-submit,
+  .kw-zoom-close,
+  .story-links a,
+  .info-links a,
+  .adm-nav,
+  .adm-link,
+  .adm-metric,
+  .remove {
+    transition: none !important;
+  }
+}
+
+/* Layout: anchors clear the sticky header; first-drop cards are never cut off */
+html{scroll-padding-top:84px}
+.kw-first-drop-track{width:auto;overflow-x:auto;scroll-snap-type:x proximity;transform:none}
+.kw-drop-card{flex:1 0 180px;scroll-snap-align:start}
+.kw-drop-card-image-wrap .launch-collection-image{width:100%;margin-left:0;transform:none}
+@media(max-width:700px){.kw-drop-card{flex:0 0 70vw}}
+.launch-signup .kw-newsletter-panel p[role="status"]{color:#fff}
+
+@media (min-width:900px){.launch-art:has(.kw-brand-artwork){aspect-ratio:1.41;height:auto;min-height:0;align-self:center}}
+
+/* Layout for the liquid glass buttons. */
+.es-links a[data-glass-host],.es-nav-right a.kw-glass-nav{padding:0 22px}
+.es-links a[data-glass-host]::after{display:none}
+.launch-actions [data-glass-host]{min-height:48px}
+.launch-philosophy [data-glass-host]{margin-top:18px}
+.es-nav-right .kw-mobile-toggle[data-glass-host]{width:auto;height:48px;padding:0 20px;border-radius:999px}
+
+.launch-signup .launch-input [data-glass-host]{flex:none}
+@media (max-width:1100px){.es-nav-right>a.kw-glass-nav:not([href="/cart"]){display:none}.es-nav-right .kw-mobile-toggle[data-glass-host]{display:inline-flex}}
+@media (max-width:640px){.launch-actions [data-glass-host]{width:100%}.launch-signup .launch-input{flex-direction:column;align-items:stretch}.launch-signup .launch-input input{flex:none;width:100%}.launch-signup .launch-input [data-glass-host]{width:100%}}
+@media (min-width:900px){.kw-catalogue-page{width:min(100% - 8vw,1300px)}}
+.es-foot [data-glass-host]{width:auto;padding:0 24px;border-radius:999px;background:rgba(255,255,255,.12);color:#fff}
+
+.es-nav [data-glass-host]>svg,.es-nav [data-glass-host] a>svg,.es-nav a[data-glass-host] svg,.es-nav button svg{width:17px;height:17px;flex:none}
+
+/* Desktop runs WebGL glass, which re-captured the page while this wobble ran, so there it plays 4 times and rests. */
+@media (pointer:fine){.kw-announcement .kw-announcement-message{animation-iteration-count:4}}

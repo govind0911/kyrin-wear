@@ -1,0 +1,40 @@
+/* Storefront motion */
+.es-logo,.es-foot-brand,.adm-brand{letter-spacing:-.055em}
+.es-nav{transition:box-shadow .25s ease}
+.es-links a{position:relative;padding:8px 0}
+.es-links a::after{content:"";position:absolute;bottom:1px;left:0;width:100%;height:1px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .25s ease}
+.es-links a:hover::after,.es-links a[aria-current=page]::after{transform:scaleX(1)}
+.es-hero-copy{position:relative;overflow:hidden}
+.es-hero-copy .es-eyebrow{display:flex;align-items:center;gap:12px;color:#000000;animation:rise-in .65s ease both}
+.es-hero-copy .es-eyebrow::before{content:"";width:28px;height:1px;background:#000000}
+.es-hero h1{animation:rise-in .75s .08s ease both}
+.es-hero-copy p{animation:rise-in .75s .16s ease both}
+.es-hero-copy .es-btn{animation:rise-in .75s .24s ease both}
+.es-hero-visual img{animation:hero-settle 1.3s cubic-bezier(.2,.7,.2,1) both}
+.hero-caption{position:absolute;bottom:18px;left:18px;right:18px;display:flex;justify-content:space-between;align-items:center;gap:8px;color:white;font-size:10px;letter-spacing:1.7px;font-weight:700;text-shadow:0 1px 5px #111111;background:rgba(0,0,0,.46);padding:10px 12px;border-radius:3px}
+.es-btn,.es-cat,.es-iconbtn,.adm-primary,.adm-secondary{transition:background-color .2s ease,color .2s ease,border-color .2s ease,transform .2s ease,box-shadow .2s ease}
+.es-btn:hover:not(:disabled),.adm-primary:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 5px 12px #00000022}
+.es-btn:active:not(:disabled),.adm-primary:active:not(:disabled){transform:translateY(0)}
+.es-pimg{transition:box-shadow .3s ease}
+.es-prod{transition:transform .3s ease}
+.es-prod:hover{transform:translateY(-4px)}
+.es-prod:hover .es-pimg{box-shadow:0 10px 24px #00000022}
+.es-pimg img{transition:transform .55s cubic-bezier(.2,.7,.2,1)}
+.es-prod:hover .es-pimg img{transform:scale(1.045)}
+.es-statement{position:relative;overflow:hidden}
+.es-statement .es-eyebrow::before,.es-statement .es-eyebrow::after{content:"";display:inline-block;vertical-align:middle;width:28px;height:1px;background:#ffffff;margin:0 10px}
+.es-feature{transition:transform .25s ease}
+.es-feature:hover{transform:translateY(-3px)}
+.mainimg img{transition:opacity .25s ease}
+.thumbs button{transition:border-color .2s ease,transform .2s ease}
+.thumbs button:hover{transform:translateY(-2px);border-color:#555555}
+.motion-pending{opacity:0;transform:translateY(18px)}
+.motion-visible{opacity:1;transform:none;transition:opacity .65s ease,transform .65s cubic-bezier(.2,.7,.2,1)}
+.motion-pending:focus-within{opacity:1;transform:none}
+@keyframes rise-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@keyframes hero-settle{from{transform:scale(1.045);opacity:.8}to{transform:scale(1);opacity:1}}
+@media(max-width:760px){.hero-caption{bottom:12px;left:12px;right:12px}}
+@media(prefers-reduced-motion:reduce){
+ *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+ .motion-pending,.motion-visible{opacity:1;transform:none}
+}

@@ -1,0 +1,80 @@
+/* Keep navigation quiet and use glass on the dropdown control. */
+.es-links .kw-nav-link,.es-nav-right .kw-nav-link{
+ background:transparent;border-color:transparent;box-shadow:none;
+ border-radius:8px;padding:0 9px;min-height:40px;
+}
+.es-links .kw-nav-link:hover,.es-nav-right .kw-nav-link:hover,
+.es-links .kw-nav-link[aria-current=page]{
+ background:#0000000b;border-color:transparent;box-shadow:none;
+}
+.kw-glass-catalogue[data-glass-host]{
+ min-height:40px;height:40px;padding:0 15px;gap:8px;border-radius:999px;
+ border:1px solid #00000026;background:var(--kw-glass-fill);color:#111;
+ box-shadow:var(--kw-glass-shadow);font-size:13px;font-weight:650;
+}
+.kw-glass-catalogue>span{gap:8px}
+.kw-glass-catalogue svg{width:17px;height:17px}
+.kw-glass-catalogue svg:last-child{width:14px;height:14px}
+.kw-glass-catalogue.is-compact[data-glass-host]{width:44px;height:44px;padding:0}
+.kw-glass-catalogue.is-compact svg:last-child{width:18px;height:18px}
+.kw-glass-catalogue-list{
+ min-width:205px;padding:7px;border:1px solid #00000024;border-radius:18px;
+ background:rgba(255,255,255,.94);color:#111;
+ -webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);
+ box-shadow:inset 0 1px 0 #fff,0 12px 30px #00000020;z-index:500;
+}
+.kw-glass-catalogue-item{
+ display:flex;align-items:center;justify-content:space-between;gap:16px;
+ height:40px;padding:0 12px;border-radius:11px;font-size:14px;color:#111;
+}
+.kw-glass-catalogue-item[data-highlighted],.kw-glass-catalogue-item[aria-current=page]{background:#0000000c}
+.kw-glass-catalogue-item span{font-size:12px;color:#555}
+.kw-mobile-dropdown{display:none}
+
+/* The announcement moves independently of the collection ribbon. */
+.kw-announcement{
+ display:flex;align-items:stretch;overflow:hidden;height:32px;background:#000;color:#fff;
+}
+.kw-announcement-link{display:flex;align-items:center;justify-content:center;flex:1;min-width:0;overflow:hidden}
+.kw-announcement-message{
+ display:inline-block;white-space:nowrap;
+ font-size:10px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;
+ animation:kw-announcement-slide 4s ease-in-out infinite alternate;
+}
+
+
+@keyframes kw-announcement-slide{from{transform:translateX(-14px)}to{transform:translateX(14px)}}
+
+/* Text links remain easy to scan in the footer. */
+.es-foot-links{display:flex;flex-direction:column;align-items:flex-start;gap:9px}
+.es-foot-links h2{margin:0 0 6px}
+.es-foot-links a{display:inline-block;margin:0;padding:3px 0;color:#fff;line-height:1.4}
+.es-foot-links a:hover,.es-foot-links a:focus-visible{text-decoration:underline;text-underline-offset:4px}
+.es-foot-links a:focus-visible,.kw-announcement a:focus-visible,.kw-announcement button:focus-visible{
+ outline:2px solid #fff;outline-offset:-2px;
+}
+.kw-horizontal-tabs a{
+ background:transparent;border-color:transparent;box-shadow:none;border-radius:10px;
+}
+.kw-horizontal-tabs a:hover{background:#0000000a;border-color:transparent;box-shadow:none}
+.kw-horizontal-tabs a[aria-current=page]{
+ background:var(--kw-glass-fill);border-color:#00000030;box-shadow:var(--kw-glass-shadow);border-radius:999px;
+}
+@media(max-width:1100px){
+ .kw-mobile-dropdown{display:block}
+ .es-nav-right .kw-mobile-toggle{width:44px;height:44px}
+ .kw-glass-catalogue.is-compact[data-glass-host]{height:44px;min-height:44px}
+ .es-foot-links a{min-height:34px;display:flex;align-items:center}
+}
+@media(max-width:760px){
+ .kw-announcement{height:30px}
+ .kw-announcement-message{font-size:9px}
+ 
+ .kw-glass-catalogue-list{min-width:190px}
+ .kw-glass-catalogue-item{height:44px}
+ .kw-horizontal-tabs a{flex-basis:100px}
+}
+@media(prefers-reduced-motion:reduce){
+ .kw-announcement-message{animation:none}
+ 
+}

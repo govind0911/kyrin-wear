@@ -1,0 +1,60 @@
+[
+  {
+    "id": "p_1796496024507",
+    "name": "Chrome hearts",
+    "images": [
+      "./images/p_1796496017873_0.jpg"
+    ],
+    "image": "./images/p_1796496017873_0.jpg",
+    "price": 199,
+    "oldPrice": null,
+    "category": "Pendants",
+    "badge": "HOT",
+    "stock": "in_stock",
+    "description": "chrome hearts inspired pendant",
+    "specs": {},
+    "featured": false,
+    "createdAt": "2026-12-05T18:40:24.507Z"
+  },
+  {
+    "id": "p_1796495041230",
+    "name": "DRAGON BELT",
+    "images": [
+      "./images/p_1796495023661_0.jpg",
+      "./images/p_1796495033144_1.jpg",
+      "./images/p_1796495037246_2.jpg"
+    ],
+    "image": "./images/p_1796495023661_0.jpg",
+    "price": 399,
+    "oldPrice": 449,
+    "category": "Belts",
+    "badge": "HOT",
+    "stock": "in_stock",
+    "description": "**Black Dragon Buckle Belt**\n\nAdd a bold gothic touch to your outfit with this statement black belt, featuring an intricately detailed silver dragon buckle. Designed for streetwear, alternative fashion, and everyday styling, its textured faux leather construction combines durability with a striking look. Pair it with jeans, cargos, or oversized outfits to complete your style.\n\n**Price: ₹399**\nS-454213352",
+    "specs": {
+      "name": "Black Dragon Buckle Belt",
+      "price": 399,
+      "currency": "INR",
+      "category": "Belts",
+      "material": "Faux Leather / Leatherette",
+      "colour": "Black",
+      "available_sizes": [
+        26,
+        28,
+        30,
+        32,
+        34,
+        36,
+        38,
+        40,
+        42
+      ],
+      "size_range": "26-42",
+      "buckle_design": "Silver Dragon",
+      "style": "Gothic / Streetwear / Alternative",
+      "gender": "Unisex"
+    },
+    "featured": true,
+    "createdAt": "2026-12-05T18:24:01.231Z"
+  }
+]

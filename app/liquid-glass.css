@@ -1,0 +1,133 @@
+/* Kyrin Wear's neutral palette for the Liquid Glass components. */
+:root {
+  --kw-glass-ink: #242424;
+  --kw-glass-paper: #f9f9f9;
+  --kw-glass-line: #d9d9d9;
+  --kw-glass-ease: cubic-bezier(.2,.8,.2,1);
+}
+.es-bar {
+  color: #000000;
+  background: linear-gradient(180deg, #f6f6f6, #ececec);
+  border-bottom: 1px solid var(--kw-glass-line);
+}
+.es-nav {
+  color: var(--kw-glass-ink);
+  background: rgba(255,255,255,.96);
+  box-shadow: 0 2px 12px #2424240b;
+}
+.es-links a {
+  position: relative;
+  padding: 8px 0;
+  transition: color .2s var(--kw-glass-ease);
+}
+.es-links a::after {
+  content: "";
+  position: absolute;
+  height: 1px;
+  bottom: 3px;
+  left: 0;
+  right: 0;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform .25s var(--kw-glass-ease);
+}
+.es-links a:hover::after, .es-links a:focus-visible::after { transform: scaleX(1); }
+.kw-glass-primary {
+  background-color: #000000;
+  color: #ffffff;
+  border: 1px solid #545454;
+}
+.kw-glass-secondary { color: var(--kw-glass-ink); }
+.kw-arrow {
+  display: inline-block;
+  transition: transform .25s var(--kw-glass-ease);
+}
+a:hover .kw-arrow { transform: translate(2px,-2px); }
+.es-hero-copy .kw-glass-primary { pointer-events: auto; }
+.kw-mobile-menu { display: none; }
+.kw-menu-trigger { height: 40px; }
+[data-glass-popup].kw-menu-popover { z-index: 450; color: var(--kw-glass-ink); }
+.kw-popover-links { display: grid; gap: 2px; }
+.kw-popover-links a {
+  padding: 10px 8px;
+  border-radius: 12px;
+  font-size: 15px;
+}
+.kw-popover-links a:hover, .kw-popover-links a:focus-visible { background: #0000000d; }
+.kw-signup-card { padding: clamp(18px, 2.5vw, 34px); }
+.kw-glass-input { width: 100%; min-width: 0; flex: 1 1 auto; }
+.launch-input, .es-search { display: flex; align-items: center; gap: 8px; }
+.launch-input [data-glass-host] input, .es-search [data-glass-host] input {
+  width: 100%;
+  min-width: 0;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+  background: transparent;
+  outline: none;
+}
+.es-search { max-width: 500px; }
+.es-search button svg { width: 18px; height: 18px; }
+.kw-buy-button { flex: 1; }
+.kw-image-dialog { z-index: 510; }
+.kw-image-dialog img {
+  width: 100%;
+  max-height: min(62vh, 580px);
+  object-fit: contain;
+  border-radius: 14px;
+}
+.kw-dialog-close { align-self: flex-end; }
+.kw-empty-card { padding: 22px; grid-column: 1 / -1; }
+.kw-admin-search { flex: 1; min-width: min(240px,100%); }
+.admin-app .kw-admin-search input {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  outline: none;
+}
+.kw-table-options { display: flex; justify-content: flex-end; margin: 0 0 12px; }
+.adm-compact .adm-table th, .adm-compact .adm-table td { padding-top: 8px; padding-bottom: 8px; }
+.admin-app .adm-sidebar { background: #ffffff; color: #000000; }
+.adm-sidebar .adm-sidebar-caption { color: #000000; }
+.adm-sidebar .adm-nav { color: #000000; border-radius: 999px; }
+.adm-sidebar .adm-nav:hover, .adm-sidebar .adm-nav.active {
+  color: #000000;
+  background: #ffffff;
+  box-shadow: 0 1px 5px #24242414, inset 0 1px 0 #ffffff;
+}
+.adm-sidebar .adm-sidebar-bottom { border-color: #d1d1d1; color: #000000; }
+.launch-signup > [role="status"], .launch-signup > [role="alert"] { animation: kw-feedback .25s var(--kw-glass-ease) both; }
+@keyframes kw-feedback { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@media (max-width: 760px) {
+  .kw-mobile-menu { display: block; }
+  .kw-signup-card { padding: 18px; }
+  .launch-input { flex-wrap: wrap; }
+  .launch-input .kw-glass-input { flex-basis: 180px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .kw-arrow, .es-links a, .es-links a::after { transition: none; }
+  a:hover .kw-arrow { transform: none; }
+  .launch-signup > [role="status"], .launch-signup > [role="alert"] { animation: none; }
+}
+
+/* Focus and compact icon controls share the same neutral material. */
+[data-glass-host]:focus-visible, [data-glass-host]:focus-within {
+  outline: 2px solid #545454;
+  outline-offset: 3px;
+}
+.kw-save-button { width: 36px; height: 36px; padding: 0; font-size: 20px; }
+.product-card > .kw-save-button, .saved-tile > .kw-save-button {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+}
+.pinfo > .kw-save-button { margin-top: 14px; }
+.account-form [data-glass-host], .adminform [data-glass-host] { max-width: 100%; }
+.account-form [data-glass-host] input {
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+}
+.es-search button svg { position: static; transform: none; color: inherit; }

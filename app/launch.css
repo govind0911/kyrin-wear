@@ -1,0 +1,43 @@
+/* Launch presentation */
+.launch-home{background:#ffffff;color:#000000}
+.launch-hero{display:grid;grid-template-columns:1fr 1fr;min-height:clamp(490px,70vh,800px);padding:clamp(12px,2vw,30px);gap:12px}
+.launch-copy{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:clamp(24px,5vw,90px)}
+.launch-eyebrow{font-size:11px;letter-spacing:.19em;text-transform:uppercase;font-weight:700;color:#000000;display:flex;align-items:center;gap:9px}
+.launch-dot{width:8px;height:8px;background:#000000;border-radius:50%;display:inline-block}
+.launch-copy h1,.coming-page h1{font-size:clamp(3.3rem,7.4vw,8rem);font-weight:650;letter-spacing:-.075em;line-height:.94;margin:26px 0}
+.launch-copy p,.launch-intro p,.launch-philosophy p,.launch-notify p,.coming-page p{font-size:clamp(16px,1.4vw,20px);line-height:1.6;color:#000000;max-width:480px}
+.launch-actions{display:flex;align-items:center;gap:18px;flex-wrap:wrap;margin-top:28px}
+.launch-button,.nav-launch{background:#000000;color:#ffffff;padding:14px 20px;border-radius:10px;font-size:14px;font-weight:650;display:inline-flex;align-items:center;justify-content:center;gap:12px;border:0;cursor:pointer;transition:transform .2s,background .2s}
+.launch-button:hover,.nav-launch:hover{background:#000000;transform:translateY(-1px)}
+.nav-launch{padding:10px 14px;font-size:12px}
+.launch-link{font-weight:650;font-size:14px;text-decoration:underline;text-underline-offset:5px}
+.launch-art{position:relative;overflow:hidden;border-radius:20px;background:#ffffff;min-height:420px}
+.launch-art img{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+.art-label{position:absolute;bottom:18px;left:20px;right:20px;display:flex;justify-content:space-between;gap:10px;color:#000000;font-size:10px;font-weight:700;letter-spacing:.15em;text-transform:uppercase}
+.launch-intro,.launch-notify{display:grid;grid-template-columns:1fr 2fr;gap:30px;padding:clamp(40px,5vw,72px) clamp(22px,7vw,120px);border-top:1px solid #dcdcdc}
+.launch-intro h2,.launch-philosophy h2,.launch-notify h2{font-size:clamp(2rem,4.7vw,5rem);font-weight:650;letter-spacing:-.065em;line-height:1.04;margin-bottom:16px}
+.launch-collection-image{width:100%;max-height:550px;object-fit:cover;border-radius:18px;margin-top:24px}
+.launch-philosophy{background:#ffffff;padding:clamp(40px,5vw,72px) clamp(22px,7vw,120px);border-radius:20px;margin:0 clamp(12px,2vw,30px) clamp(16px,2vw,30px)}
+.launch-philosophy h2{margin-top:18px}
+.launch-philosophy .launch-link{display:inline-block;margin-top:18px}
+.launch-notify{grid-template-columns:1fr 1fr;align-items:center}
+.launch-notify h2{margin-top:16px}
+.launch-signup{display:grid;gap:10px;max-width:540px}
+.launch-signup>label{font-size:13px;font-weight:600}
+.launch-input{display:flex;gap:8px}
+.launch-input input{flex:1;min-width:0;border:1px solid #c7c7c7;background:#ffffff;border-radius:10px;padding:13px}
+.launch-signup .launch-consent{display:flex;align-items:flex-start;gap:8px;flex-wrap:wrap;font-weight:400;color:#000000}
+.launch-consent input{margin-top:3px}
+.launch-consent a{text-decoration:underline}
+.coming-page{width:min(100% - 40px,800px);margin:auto;min-height:55vh;padding:clamp(48px,9vw,120px) 0}
+.info-page .prose{font-size:17px}
+@media(max-width:760px){
+ .launch-hero{grid-template-columns:1fr;gap:8px}
+ .launch-copy{padding:32px 12px 20px}
+ .launch-copy h1{font-size:clamp(3.4rem,13vw,5.5rem);margin:19px 0}
+ .launch-art{min-height:0;aspect-ratio:1/1;border-radius:15px}
+ .launch-intro,.launch-notify{grid-template-columns:1fr;gap:16px}
+ .nav-launch{padding:9px 11px}
+ .launch-input{flex-wrap:wrap}
+ .launch-input input{flex-basis:180px}
+}

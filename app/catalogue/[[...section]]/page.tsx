@@ -11,11 +11,14 @@ import {ProductCard} from '@/components/catalogue';
 
 export const dynamic='force-dynamic';
 export async function generateMetadata({params}:{params:Promise<{section?:string[]}>}){
- const {section}=await params;const found=catalogueSections.find(x=>x.slug===(section?.[0]||'all'));
- if(!found)return {};
+ const {section}=await params;
+ const found=catalogueSections.find(x=>x.slug===(section?.[0]||'all'));
+ if(!found)return {robots:{index:false,follow:false}};
+ const launch=await launchSettings();
+ if(!launch.open)return {title:found.label,description:'The Kyrin Wear collection is being prepared.',robots:{index:false,follow:false}};
  return seo(found.label,found.label+' from Kyrin Wear. '+found.description,catalogueHref(found.slug));
 }
-export default async function CataloguePage({params,searchParams}:{
+export default async function CataloguePage({params,searchParams}:{ 
  params:Promise<{section?:string[]}>;
  searchParams:Promise<{q?:string;page?:string;sort?:string}>;
 }){
@@ -35,7 +38,7 @@ export default async function CataloguePage({params,searchParams}:{
   ...(section.slug==='new'?{newSince:new Date(Date.now()-30*24*60*60*1000).toISOString()}:{})
  }):{products:[],count:0};
  const href=(p:number)=>{const query=new URLSearchParams();if(q)query.set('q',q);if(sort!=='newest')query.set('sort',sort);if(p)query.set('page',String(p));return catalogueHref(section.slug)+(query.size?'?'+query.toString():'')+'#catalogue-results';};
- return <main className="kw-catalogue-page"><Breadcrumbs trail={[['Catalogue','/catalogue'],...(section.slug==='all'?[]:[[section.label,catalogueHref(section.slug)]])]}/>
+ return <main className="kw-catalogue-page"><Breadcrumbs trail={[[ 'Catalogue','/catalogue'],...(section.slug==='all'?[]:[[section.label,catalogueHref(section.slug)]])]}/>
   <div className="kw-catalogue-page-head"><div className="launch-eyebrow">Kyrin Wear / Catalogue</div>
    <h1>{section.label}</h1><p>{section.description}</p></div>
   <CatalogueSections active={section.slug}/>

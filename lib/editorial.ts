@@ -7,13 +7,23 @@ export function imageUrl(path:string|null) {
 }
 export async function stories(kind?:Story['kind'],slug?:string,productId?:string):Promise<Story[]> {
  if(!configured())return [];
- let q=service().from('store_content').select('id,kind,slug,title,body,image_path,product_ids,starts_at')
-  .eq('published',true).or('starts_at.is.null,starts_at.lte.'+new Date().toISOString())
-  .order('created_at',{ascending:false}).limit(50);
- if(kind)q=q.eq('kind',kind);
- if(slug)q=q.eq('slug',slug);
- if(productId)q=q.contains('product_ids',[productId]);
- const {data,error}=await q;
- if(error)throw new Error('Editorial content unavailable');
- return (data||[]) as Story[];
+ try {
+  let q=service().from('store_content').select('id,kind,slug,title,body,image_path,product_ids,starts_at')
+   .eq('published',true).or('starts_at.is.null,starts_at.lte.'+new Date().toISOString())
+   .order('created_at',{ascending:false}).limit(50);
+  if(kind)q=q.eq('kind',kind);
+  if(slug)q=q.eq('slug',slug);
+  if(productId)q=q.contains('product_ids',[productId]);
+  const {data,error}=await q;
+  if(error) {
+   // Editorial content is optional; a missing table or temporary DB issue
+   // must not take down the storefront homepage.
+   console.error('[editorial] Content query failed:',error.message);
+   return [];
+  }
+  return (data||[]) as Story[];
+ } catch(error) {
+  console.error('[editorial] Content lookup failed:',error instanceof Error?error.message:'Unknown error');
+  return [];
+ }
 }
